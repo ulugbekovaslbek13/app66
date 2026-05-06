@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Aslbek's Super Tool</title>
+    <style>
+        body { background: #0f172a; color: white; font-family: sans-serif; display: flex; justify-content: center; padding: 20px; }
+        .container { background: #1e293b; padding: 20px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); width: 350px; }
+        h2 { text-align: center; color: #38bdf8; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: none; font-size: 18px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #38bdf8; border: none; color: #0f172a; font-weight: bold; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #0ea5e9; }
+        .result { margin-top: 20px; padding: 15px; background: #334155; border-left: 5px solid #38bdf8; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Aqlli Hisoblagich 🚀</h2>
+    
+    <p>Dollar summasini kiriting:</p>
+    <input type="number" id="usd" placeholder="Masalan: 100">
+    <button onclick="convert()">So'mga aylantirish</button>
+
+    <p>Misol yozing (masalan: 25*4+10):</p>
+    <input type="text" id="mathInput" placeholder="2+2*2">
+    <button onclick="calculate()">Hisoblash</button>
+
+    <div class="result" id="res">Natija shu yerda chiqadi...</div>
+</div>
+
+<script>
+    function convert() {
+        let usd = document.getElementById('usd').value;
+        let kurs = 12800; // Hozirgi o'rtacha kurs
+        let som = usd * kurs;
+        document.getElementById('res').innerText = usd + "$ = " + som.toLocaleString() + " so'm";
+    }
+
+    function calculate() {
+        try {
+            let misol = document.getElementById('mathInput').value;
+            let natija = eval(misol); // Bu JS ning matematik miyasi
+            document.getElementById('res').innerText = "Javob: " + natija;
+        } catch (e) {
+            document.getElementById('res').innerText = "Xato misol yozdingiz!";
+        }
+    }
+</script>
+
+</body>
+</html>
